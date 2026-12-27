@@ -1,5 +1,5 @@
 'use strict';
-const VERZIJA = '1.0';
+const VERZIJA = '1.1';
 const KAT = { torte: 'Torte', kolaci: 'Kolači', sitni: 'Sitni kolači', pite: 'Pite i testa', krem: 'Kremovi i deserti' };
 const OZN = { 'bez pečenja': 'Bez pečenja', posno: 'Posno', brzo: 'Brzo', slava: 'Za slavu', 'rođendan': 'Za rođendan', 'dečji': 'Za decu', 'čokolada': 'Čokolada', 'voće': 'Voće', leto: 'Za leto', 'bez glutena': 'Bez glutena' };
 const BOJE = { bis: '#EBCB86', kak: '#5F3A25', ora: '#A5743F', cok: '#38190F', van: '#F9EAB9', bel: '#FFFFFF', mal: '#D2436A', vis: '#8A1737', kaj: '#F0A040', kar: '#C27A2C', pis: '#93B25A', kok: '#FBF8EE', kek: '#CFA468' };
@@ -77,7 +77,7 @@ function filtrirani() {
 }
 function pocetna() {
   const slikani = RECEPTI.filter(r => r.f && r.k === 'torte'), dan = slikani.length ? slikani[Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5) % slikani.length] : null;
-  $('#app').innerHTML = `<header class="vrh"><h1 class="znak">Maricipan</h1><p>Torte i kolači iz Marijine sveske</p></header>
+  $('#app').innerHTML = `<header class="vrh"><h1 class="znak">MarinCipan</h1><p>Torte i kolači iz Marijine sveske</p></header>
 <div class="trazi"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg><input id="q" type="search" placeholder="Naziv ili namirnica, npr. višnje" aria-label="Pretraga recepata" value="${esc(F.q)}" autocomplete="off"></div>
 <div class="red kat">${[['', 'Sve'], ...Object.entries(KAT)].map(([k, n]) => `<button data-k="${k}" aria-pressed="${F.k === k}">${n}</button>`).join('')}</div>
 <div class="red ozn">${Object.entries(OZN).map(([k, n]) => `<button class="cip" data-o="${k}" aria-pressed="${F.o === k}">${n}</button>`).join('')}</div>
@@ -173,11 +173,11 @@ function sveska() {
 ${S.moji.length ? `<div class="str"><h2>Moji recepti</h2></div><section class="mreza">${S.moji.map(kartica).join('')}</section>` : ''}
 ${om.length ? `<div class="str"><h2>Omiljeni</h2></div><section class="mreza">${om.map(kartica).join('')}</section>` : `<div class="prazno"><h2>Još nema omiljenih</h2><p>Dodirnite srce na fotografiji recepta i naći ćete ga ovde.</p></div>`}
 <div class="str"><h2>Rezervna kopija</h2><p class="tiho">Beleške, recepti i fotografije čuvaju se samo na ovom telefonu. Povremeno sačuvajte kopiju.</p><div class="akc"><button class="dug s" data-izvoz>Sačuvaj kopiju</button><label class="dug s" style="cursor:pointer">Vrati iz kopije<input type="file" id="uvoz" accept=".json,application/json" hidden></label></div>
-<p class="izvor">Maricipan ${VERZIJA}. Recepti su napisani za ovu aplikaciju. Izvor i autor fotografije navedeni su na dnu svakog recepta.</p></div>`;
+<p class="izvor">MarinCipan ${VERZIJA}. Recepti su napisani za ovu aplikaciju. Izvor i autor fotografije navedeni su na dnu svakog recepta.</p></div>`;
   $('#uvoz').onchange = e => e.target.files[0] && uvoz(e.target.files[0]);
 }
 async function izvoz() {
-  const sl = await uBazi('readonly', s => s.getAll()).catch(() => []), b = new File([JSON.stringify({ maricipan: 1, S, sl })], `Maricipan kopija ${new Date().toISOString().slice(0, 10)}.json`, { type: 'application/json' });
+  const sl = await uBazi('readonly', s => s.getAll()).catch(() => []), b = new File([JSON.stringify({ maricipan: 1, S, sl })], `MarinCipan kopija ${new Date().toISOString().slice(0, 10)}.json`, { type: 'application/json' });
   if (navigator.canShare?.({ files: [b] })) { try { await navigator.share({ files: [b] }); return; } catch (e) { if (e.name === 'AbortError') return; } }
   const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = b.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
@@ -193,7 +193,7 @@ async function uvoz(f) {
     S.mera = Object.fromEntries(Object.entries(n.mera || {}).filter(q => q[1] > 0));
     for (const s of j.sl || []) if (id(s.r) && /^data:image\/jpeg;base64,[\w+/=]+$/.test(s.d)) await uBazi('readwrite', b => b.put({ id: s.r + '-' + String(s.id).replace(/\D/g, ''), r: s.r, d: s.d }));
     cuvaj(); await ucitajNaslovne(); poruka('Kopija je vraćena.'); sveska();
-  } catch { poruka('Ovaj fajl nije kopija iz Maricipana.'); }
+  } catch { poruka('Ovaj fajl nije kopija iz aplikacije MarinCipan.'); }
 }
 function citajRed(t) {
   const m = /^(\d+(?:[.,]\d+)?|\d+\/\d+)\s*(kg|g|gr|ml|dl|l|kom|kašik[aeu]|kašičic[aeu]|kesic[aeu]|prstohvata?|pakovanj[ae]|list(?:a|ova)?)?\.?\s+(.+)$/i.exec(t.trim());
@@ -267,7 +267,7 @@ document.addEventListener('click', async e => {
   else if (d.dodx) { S.dodato.splice(+d.dodx, 1); cuvaj(); nabavka(); }
   else if ('posalji' in d) podeli(tekstListe(), 'Lista za nabavku');
   else if ('isprazni' in d) { if (confirm('Isprazniti celu listu za nabavku?')) { S.lista = []; S.kupljeno = {}; S.dodato = []; cuvaj(); nabavka(); } }
-  else if (d.podeli) { const r = nadji(d.podeli); podeli([r.n, r.d, '', 'NAMIRNICE', ...r.s.flatMap(([n, l]) => ['', n + ':', ...l.map(i => `- ${kol(i[0] == null ? null : i[0] * mera(r.id), i[1])} ${i[2]}`.replace('-  ', '- '))]), '', 'POSTUPAK', ...r.c.map((c, i) => `${i + 1}. ${c}`), ...(r.moj ? [] : ['', 'https://tr1fa.github.io/Maricipan/#/r/' + r.id])].join('\n'), r.n); }
+  else if (d.podeli) { const r = nadji(d.podeli); podeli([r.n, r.d, '', 'NAMIRNICE', ...r.s.flatMap(([n, l]) => ['', n + ':', ...l.map(i => `- ${kol(i[0] == null ? null : i[0] * mera(r.id), i[1])} ${i[2]}`.replace('-  ', '- '))]), '', 'POSTUPAK', ...r.c.map((c, i) => `${i + 1}. ${c}`), ...(r.moj ? [] : ['', 'https://tr1fa.github.io/MarinCipan/#/r/' + r.id])].join('\n'), r.n); }
   else if (d.brisi) { if (confirm('Obrisati ovu fotografiju?')) { await uBazi('readwrite', s => s.delete(d.brisi)); delete naslovne[d.r]; await ucitajNaslovne(); moje(d.r); } }
   else if (d.izmeni) location.hash = '#/izmeni/' + d.izmeni;
   else if (d.obrisi) { if (confirm('Obrisati ovaj recept?')) { S.moji = S.moji.filter(r => r.id !== d.obrisi); S.srce = S.srce.filter(x => x !== d.obrisi); S.lista = S.lista.filter(x => x.id !== d.obrisi); for (const s of await slikeZa(d.obrisi)) await uBazi('readwrite', q => q.delete(s.id)); cuvaj(); location.hash = '#/sveska'; } }
@@ -290,7 +290,7 @@ async function strana() {
   $$('#tabs a').forEach(x => x.dataset.t === (a === 'nabavka' ? a : ['sveska', 'novi', 'izmeni'].includes(a) ? 'sveska' : 'recepti') ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'));
   if (a === 'r') await recept(b); else if (a === 'nabavka') nabavka(); else if (a === 'sveska') sveska(); else if (a === 'novi') novi(); else if (a === 'izmeni') novi(b); else pocetna();
   scrollTo(0, a ? 0 : skrol);
-  document.title = a === 'r' && nadji(b) ? nadji(b).n + ' | Maricipan' : 'Maricipan';
+  document.title = a === 'r' && nadji(b) ? nadji(b).n + ' | MarinCipan' : 'MarinCipan';
 }
 let pret_y = 0; addEventListener('scroll', () => { if (pret === '') pret_y = scrollY; }, { passive: true });
 history.scrollRestoration = 'manual';

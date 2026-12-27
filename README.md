@@ -1,8 +1,8 @@
-# Maricipan
+# MarinCipan
 
 Torte i kolači: 82 recepta, fotografije, postupak korak po korak i lista za nabavku. Aplikacija za telefon (PWA), radi i bez interneta.
 
-https://tr1fa.github.io/Maricipan/
+https://tr1fa.github.io/MarinCipan/
 
 - Recepti: `tools/recepti_*.txt`. Posle izmene pokrenuti `py tools/build.py` i povećati `CACHE` u `sw.js`.
 - Provera: `py tools/test.py <folder za slike>`
