@@ -1,5 +1,5 @@
 'use strict';
-const VERZIJA = '1.1';
+const VERZIJA = '1.2';
 const KAT = { torte: 'Torte', kolaci: 'Kolači', sitni: 'Sitni kolači', pite: 'Pite i testa', krem: 'Kremovi i deserti' };
 const OZN = { 'bez pečenja': 'Bez pečenja', posno: 'Posno', brzo: 'Brzo', slava: 'Za slavu', 'rođendan': 'Za rođendan', 'dečji': 'Za decu', 'čokolada': 'Čokolada', 'voće': 'Voće', leto: 'Za leto', 'bez glutena': 'Bez glutena' };
 const BOJE = { bis: '#EBCB86', kak: '#5F3A25', ora: '#A5743F', cok: '#38190F', van: '#F9EAB9', bel: '#FFFFFF', mal: '#D2436A', vis: '#8A1737', kaj: '#F0A040', kar: '#C27A2C', pis: '#93B25A', kok: '#FBF8EE', kek: '#CFA468' };
