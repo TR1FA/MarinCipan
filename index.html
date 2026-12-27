@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Maricipan</title>
+<meta name="description" content="Torte i kolači sa receptima, fotografijama i listom za nabavku.">
+<meta name="theme-color" content="#DCE8CC">
+<meta property="og:title" content="Maricipan">
+<meta property="og:description" content="Torte i kolači: recepti, fotografije i lista za nabavku.">
+<meta property="og:image" content="https://tr1fa.github.io/Maricipan/icons/icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Maricipan">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app"></main>
+<nav id="tabs" aria-label="Glavni meni">
+  <a href="#/" data-t="recepti"><svg viewBox="0 0 24 24"><path d="M4 20h16M5 20v-7h14v7M5 16.5c1.8 1.4 3 1.4 4.7 0 1.6 1.4 3 1.4 4.6 0 1.7 1.4 2.9 1.4 4.7 0M12 13V8.5M12 6.2c1-.9 1-1.9 0-3.2-1 1.3-1 2.3 0 3.2z"/></svg>Recepti</a>
+  <a href="#/sveska" data-t="sveska"><svg viewBox="0 0 24 24"><path d="M12 20S4 15.2 4 9.4A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 8 2.2C20 15.2 12 20 12 20z"/></svg>Moja sveska</a>
+  <a href="#/nabavka" data-t="nabavka"><svg viewBox="0 0 24 24"><path d="M4 9h16l-1.6 11H5.600L4 9zM8.500 9l2-5M15.500 9l-2-5M9.500 13v3.500M14.500 13v3.500"/></svg>Nabavka<b id="broj" hidden></b></a>
+</nav>
+<div id="toast" role="status"></div>
+<div id="tajmeri"></div>
+<script src="recepti.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
