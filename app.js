@@ -1,7 +1,7 @@
 'use strict';
-const VERZIJA = '1.3';
+const VERZIJA = '1.4';
 const KAT = { torte: 'Torte', kolaci: 'Kolači', sitni: 'Sitni kolači', pite: 'Pite i testa', krem: 'Kremovi i deserti' };
-const OZN = { novo: 'Novo', 'bez pečenja': 'Bez pečenja', posno: 'Posno', brzo: 'Brzo', slava: 'Za slavu', 'rođendan': 'Za rođendan', 'dečji': 'Za decu', 'čokolada': 'Čokolada', 'voće': 'Voće', leto: 'Za leto', 'bez glutena': 'Bez glutena' };
+const OZN = { novo: 'Novo', 'iz sveta': 'Iz sveta', 'bez pečenja': 'Bez pečenja', posno: 'Posno', brzo: 'Brzo', slava: 'Za slavu', 'rođendan': 'Za rođendan', 'dečji': 'Za decu', 'čokolada': 'Čokolada', 'voće': 'Voće', leto: 'Za leto', 'bez glutena': 'Bez glutena' };
 const BOJE = { bis: '#EBCB86', kak: '#5F3A25', ora: '#A5743F', cok: '#38190F', van: '#F9EAB9', bel: '#FFFFFF', mal: '#D2436A', vis: '#8A1737', kaj: '#F0A040', kar: '#C27A2C', pis: '#93B25A', kok: '#FBF8EE', kek: '#CFA468' };
 const TEZ = ['', 'Lako', 'Srednje', 'Zahtevno'];
 const JED = { kom: ['kom', 'kom', 'kom'], 'kašika': ['kašika', 'kašike', 'kašika'], 'kašičica': ['kašičica', 'kašičice', 'kašičica'], kesica: ['kesica', 'kesice', 'kesica'], prstohvat: ['prstohvat', 'prstohvata', 'prstohvata'], pakovanje: ['pakovanje', 'pakovanja', 'pakovanja'], list: ['list', 'lista', 'listova'], g: ['g', 'g', 'g'], ml: ['ml', 'ml', 'ml'] };
@@ -121,13 +121,13 @@ async function moje(id) { const l = await slikeZa(id), e = $('#moje'); if (e) e.
 
 /* ---------- nabavka ---------- */
 const ODELJENJA = [
-  ['Voće', /^(jagode|maline|višnje|trešnje|šljive|kruške|bundeva|krompir|kesten|kandiran|kolutovi ananasa|sok od ananasa|borovnice|šumsko voće|kivi|banane|jabuke|limun$|sok od limuna|sok od pomorandže|sok od višanja|pomorandža|ananas|šargarepa|suvo grožđe)/],
-  ['Jaja i mlečno', /^(jaja|belanca|mleko$|maslac|kisela pavlaka|slatka pavlaka|krem sir|mladi sir|rikota|mleveno salo|maskarpone|jogurt|kondenzovano|svinjska mast|posni margarin|biljno mleko)/],
-  ['Brašno, šećer i pečenje', /^(brašno|šećer|braon šećer|vanilin|prašak|soda|gustin|kakao|griz|prezle|pirinač|ovsene pahuljice|suvi kvasac|želatin|puding|posni puding|smesa za|šlag|posni šlag|mleko u prahu|preliv|kokos)/],
-  ['Orasi i semenke', /^(orasi|lešnici|bademi|listići badema|pistaći|mleveni mak|pšenica)/],
+  ['Voće', /^(jagode|maline|višnje|trešnje|šljive|kruške|bundeva|krompir|kesten|kandiran|kolutovi ananasa|sok od ananasa|borovnice|šumsko voće|kivi|banane|jabuke|limun$|sok od limuna|sok od pomorandže|sok od višanja|pomorandža|ananas|šargarepa|suvo grožđe|suvo voće|rabarbara|kajsije|ribizle|urme)/],
+  ['Jaja i mlečno', /^(jaja|belanca|mleko$|maslac|kisela pavlaka|slatka pavlaka|krem sir|mladi sir|rikota|mleveno salo|maskarpone|jogurt|grčki jogurt|kondenzovano|svinjska mast|posni margarin|biljno mleko)/],
+  ['Brašno, šećer i pečenje', /^(brašno|heljdino|šećer|krupni šećer|kokičasta|braon šećer|vanilin|prašak|soda|gustin|kakao|griz|prezle|pirinač|ovsene pahuljice|suvi kvasac|želatin|puding|posni puding|smesa za|šlag|posni šlag|mleko u prahu|preliv|kokos)/],
+  ['Orasi i semenke', /^(orasi|lešnici|bademi|listići badema|pistaći|mleveni mak|pšenica|kikiriki|indijski orah|puter od badema)/],
   ['Čokolada, keks i kore', /(čokolad|keks|piškote|oblande|rozen|testo$|tanke kore|kadaif|bombone|krem od lešnika|marcipan|mlečni karamel)/],
   ['Začini, ulje i ostalo', /./]];
-const ISTO = { 'mleveni orasi': 'orasi', 'seckani orasi': 'orasi', 'mleveni lešnici': 'lešnici', 'mleveni bademi': 'bademi', 'seckani bademi': 'bademi' };
+const ISTO = { 'mleveni orasi': 'orasi', 'seckani orasi': 'orasi', 'mleveni lešnici': 'lešnici', 'seckani lešnici': 'lešnici', 'mleveni bademi': 'bademi', 'seckani bademi': 'bademi' };
 function spisak() {
   const m = {};
   for (const { id, f } of S.lista) {

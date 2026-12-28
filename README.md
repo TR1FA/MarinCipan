@@ -1,6 +1,6 @@
 # MarinCipan
 
-Torte i kolači: 130 recepata, fotografije, postupak korak po korak i lista za nabavku. Aplikacija za telefon (PWA), radi i bez interneta.
+Torte i kolači: 169 recepata, fotografije, postupak korak po korak i lista za nabavku. Aplikacija za telefon (PWA), radi i bez interneta.
 
 https://tr1fa.github.io/MarinCipan/
 
@@ -19,9 +19,12 @@ Sve su pod slobodnim licencama, isečene i smanjene.
 - Baklava sa pistaćima: [Edward](https://commons.wikimedia.org/wiki/File:2025-05-01_Wikimedia_Hackathon_2025_catering_23.jpg), CC BY-SA 4.0
 - Hleb od banana: [Karen and Brad Emerson](https://commons.wikimedia.org/wiki/File:Banana_bread_(4656854472).jpg), CC BY 2.0
 - Banofi pita: [FotoosVanRobin](https://commons.wikimedia.org/wiki/File:Britisch_Banana_Caramel_Cake,_January_2008.jpg), CC BY-SA 2.0
+- Domaći baunti: [Evan-Amos](https://commons.wikimedia.org/wiki/File:Candy-Mounds-Broken.jpg), Public domain
 - Bostonska torta: [Kimberly Vardeman](https://commons.wikimedia.org/wiki/File:Boston_cream_torte_2011.jpg), CC BY 2.0
+- Božićni panj sa čokoladom: [Mitantig](https://commons.wikimedia.org/wiki/File:Buche_de_Noel_(Yule_Log).jpg), CC BY-SA 4.0
 - Brauni: [en:User:Gdr](https://commons.wikimedia.org/wiki/File:Chocolate_brownies.jpg), CC BY-SA 3.0
 - Breskvice: [Robssmk](https://commons.wikimedia.org/wiki/File:%D0%9F%D1%80%D0%B0%D1%81%D0%BA%D0%B8_%D0%BA%D0%BE%D0%BB%D0%B0%D1%87%D0%B8.jpg), CC BY-SA 4.0
+- Brioš na listove: [Borneo](https://commons.wikimedia.org/wiki/File:Grande_brioche_de_mariage_vend%C3%A9en.jpg), CC BY-SA 4.0
 - Pita od bundeve sa kremom: [Famartin](https://commons.wikimedia.org/wiki/File:2019-11-28_15_43_32_A_large_slice_of_pumpkin_pie_for_Thanksgiving_Dinner_in_the_Parkway_Village_section_of_Ewing_Township,_Mercer_County,_New_Jersey.jpg), CC BY-SA 4.0
 - Carski drobljenac: [Superbass](https://commons.wikimedia.org/wiki/File:2021-08-10-Kaiserschmarrn-1467.jpg), CC BY-SA 4.0
 - Rolnice sa cimetom: [Famartin](https://commons.wikimedia.org/wiki/File:2021-12-25_10_58_36_A_cinnamon_roll_in_the_Dulles_section_of_Sterling,_Loudoun_County,_Virginia.jpg), CC BY-SA 4.0
@@ -33,23 +36,33 @@ Sve su pod slobodnim licencama, isečene i smanjene.
 - Dunavski talasi: [Burkhard Mücke](https://commons.wikimedia.org/wiki/File:Torte_Donauwelle.jpg), CC BY-SA 4.0
 - Čokoladni ekleri: [Francesc Fort](https://commons.wikimedia.org/wiki/File:Pal_catal%C3%A0.jpg), CC BY-SA 4.0
 - Esterhazi torta: [Дар з небес](https://commons.wikimedia.org/wiki/File:Esterhazi_%D0%95%D1%81%D1%82%D0%B5%D1%80%D0%B3%D0%B0%D0%B7%D1%96.jpg), CC BY-SA 4.0
+- Finansije sa bademima: [Kikaineko](https://commons.wikimedia.org/wiki/File:Two_rectangular_financiers.jpg), CC BY-SA 3.0
+- Pariski flan: [AragonChristopherR17Z](https://commons.wikimedia.org/wiki/File:Flan_Parisien,_Ludivine_Paris,_Los_Angeles_20250625_151737.jpg), CC BY-SA 4.0
 - Frankfurtski venac: [Hannes Grobe/AWI](https://commons.wikimedia.org/wiki/File:Frankfurter-kranz_hg.jpg), CC BY 3.0
 - Frezije torta sa jagodama: [SUBARUsti2020hk](https://commons.wikimedia.org/wiki/File:Fraisier_hk_jp.jpg), CC BY-SA 4.0
+- Kraljevska galeta sa bademima: [Benh LIEU SONG (Flickr)](https://commons.wikimedia.org/wiki/File:Galette_Frangipane_2021.jpg), CC BY-SA 4.0
+- Rustična pita sa trešnjama: [Timothy Vollmer](https://commons.wikimedia.org/wiki/File:Cherry_galette.jpg), CC BY 2.0
 - Prekmurska gibanica: [Superchilum](https://commons.wikimedia.org/wiki/File:Prekmurska_gibanica_02.jpg), CC BY-SA 4.0
+- Francuski medenjak u kalupu: [David Monniaux](https://commons.wikimedia.org/wiki/File:Pain_depices_p1050128.jpg), CC BY-SA 3.0
 - Hurmašice: [Miomir Magdevski](https://commons.wikimedia.org/wiki/File:Tutinske_hurma%C5%A1ice_01.jpg), CC BY-SA 4.0
 - Žuti išleri: [Mira &amp; Neša](https://commons.wikimedia.org/wiki/File:Zuti_isleri.jpg), Copyrighted free use
 - Torta sa jagodama i šlagom: [Roozitaa](https://commons.wikimedia.org/wiki/File:Shortcake_4.jpg), CC BY-SA 3.0
 - Kadaif: [Mar.masouridi](https://commons.wikimedia.org/wiki/File:%CE%93%CE%BB%CF%85%CE%BA%CF%8C_%CE%BA%CE%B1%CE%BD%CF%84%CE%B1%CE%90%CF%86%CE%B9.JPG), CC BY-SA 4.0
+- Kolač sa kajsijama i bademima: [Claudia Crane from Santa Fe,, NM](https://commons.wikimedia.org/wiki/File:Apricot_upside-down_cornmeal_cake_(2712225012).jpg), CC BY-SA 2.0
+- Kanele iz Bordoa: [Roboppy at English Wikipedia](https://commons.wikimedia.org/wiki/File:Caneles_stemilion.jpg), CC BY-SA 2.5
 - Kanoli: [Walt Jackson](https://commons.wikimedia.org/wiki/File:Cannoli_costa-jackson.jpg), CC BY-SA 3.0
 - Vanila kapkejk: [AlphaLemur](https://commons.wikimedia.org/wiki/File:Australian_butterfly_cupcakes_01.jpg), CC BY 4.0
 - Kesten pire: [Mike Lehmann, Mike Switzerland 10:12, 12 November 2006 (UTC)](https://commons.wikimedia.org/wiki/File:Vermicelles_7923.jpg), CC BY-SA 3.0
 - Klafuti sa trešnjama: [Brücke-Osteuropa](https://commons.wikimedia.org/wiki/File:Clafouti_1.JPG), CC0
 - Knedle sa šljivama: [Mira &amp; Neša](https://commons.wikimedia.org/wiki/File:Knedle_sa_sljivama.jpg), Copyrighted free use
 - Kokos puslice: [NGI197](https://commons.wikimedia.org/wiki/File:Coconut_Macaroons_(5940136052).jpg), CC BY 2.0
+- Mek kolač sa jabukama: [Maja Dumat from Deutschland (Germany)](https://commons.wikimedia.org/wiki/File:Veganer_Apfelkuchen_(44171198905).jpg), CC BY 2.0
 - Krem brule: [Bingar1234](https://commons.wikimedia.org/wiki/File:CB_23_BG.jpg), CC BY-SA 4.0
 - Krempita: [MikyM](https://commons.wikimedia.org/wiki/File:Krempita_5.jpg), CC BY-SA 4.0
 - Krem karamel: [Popo le Chien](https://commons.wikimedia.org/wiki/File:Cremecaramel.jpg), CC BY-SA 3.0
+- Krep Sizet: [Ocdp](https://commons.wikimedia.org/wiki/File:Cr%C3%A9pe_Suzette_001.jpg), CC0
 - Krofne sa džemom: [Sebastian Koppehel](https://commons.wikimedia.org/wiki/File:Berliner_Pfannkuchen_5.jpg), CC BY 4.0
+- Jabuke u testu iz tiganja: [Xocolatl](https://commons.wikimedia.org/wiki/File:AIMG_7804_Apfelk%C3%BCchle.jpg), CC BY-SA 4.0
 - Tart sa kruškama i bademima: [Tim Sackton from Somerville, MA](https://commons.wikimedia.org/wiki/File:Almond_pear_torte_(8218960345).jpg), CC BY-SA 2.0
 - Kuglof: [Katrin Morenz](https://commons.wikimedia.org/wiki/File:Small_Bundt_Cake_on_yellow_and_white_plate.jpg), CC BY-SA 2.0
 - Kuki sa čokoladom: [Ted Eytan](https://commons.wikimedia.org/wiki/File:2018.12.30_Low_Carbohydrate_Cookies,_Rehoboth_Beach_DE,_USA_09401_(46788070501).jpg), CC BY-SA 2.0
@@ -68,6 +81,7 @@ Sve su pod slobodnim licencama, isečene i smanjene.
 - Matilda čokoladna torta: [Famartin](https://commons.wikimedia.org/wiki/File:2025-01-26_16_56_29_A_chocolate_raspberry_3-layer_cake_with_several_slices_removed_in_the_Mountainview_section_of_Ewing_Township,_Mercer_County,_New_Jersey.jpg), CC BY-SA 4.0
 - Medenjaci: [Silar](https://commons.wikimedia.org/wiki/File:02014_Die_traditionelle_Adventkirmes_in_Sanok.JPG), CC BY-SA 4.0
 - Medovik: [Wotancito](https://commons.wikimedia.org/wiki/File:Pastel_ruso_de_miel.JPG), CC BY-SA 4.0
+- Mendijani: [Steven Depolo from Grand Rapids, MI, USA](https://commons.wikimedia.org/wiki/File:Chocolate_Mendiants_12-20-09_--_20091220_0312jpg_(4201735363).jpg), CC BY 2.0
 - Posna Moskva torta: [Андријана](https://commons.wikimedia.org/w/index.php?curid=82232894), CC BY-SA 4.0
 - Mramorni kolač: [Catarinas6](https://commons.wikimedia.org/wiki/File:Bolo_m%C3%A1rmore_.jpg), CC BY-SA 4.0
 - Čokoladni mus: [Missvain](https://commons.wikimedia.org/wiki/File:Bistro_Jeanty_-_April_2019_-_Sarah_Stierch_02.jpg), CC BY 4.0
@@ -103,8 +117,10 @@ Sve su pod slobodnim licencama, isečene i smanjene.
 - Božićni štolen: [Horacio Cambeiro](https://commons.wikimedia.org/wiki/File:Stollen_tradicional,_pan_dulce_alem%C3%A1n_de_Navidad_hecho_en_Capiov%C3%AD,_Misiones,_Argentina_(vista_superior).jpg), CC BY-SA 3.0
 - Štrudla sa jabukama: [Burkhard Mücke](https://commons.wikimedia.org/wiki/File:Wiener_Apfelstrudel.jpg), CC BY-SA 4.0
 - Štrudla sa sirom: [Xocolatl](https://commons.wikimedia.org/wiki/File:BIMG_7419_Millirahmstrudel.jpg), CC BY-SA 4.0
+- Šuket, puslice od princes testa: [Original uploader was Aerith at fr.wikipedia](https://commons.wikimedia.org/wiki/File:Chouquette.jpg), Public domain
 - Sutlijaš: [Maderibeyza](https://commons.wikimedia.org/wiki/File:S%C3%BCtla%C3%A7.JPG), CC BY-SA 3.0
 - Švarcvald torta: [Mikelo](https://commons.wikimedia.org/wiki/File:Black_Forest_gateau.jpg), CC BY-SA 2.0
+- Tanka pita sa jabukama: [MyName (Adri08 (talk))](https://commons.wikimedia.org/wiki/File:Tarte_aux_pommes_002.JPG), CC BY-SA 3.0
 - Tart taten: [larsjuh](https://commons.wikimedia.org/wiki/File:Tarte_Tartin_(5161684537).jpg), CC BY 2.0
 - Čokoladni tartufi: [M0tty](https://commons.wikimedia.org/wiki/File:Chocolate_truffle_-_Godiva_01.jpg), CC BY-SA 3.0
 - Tiramisu: [Hungry Dudes](https://commons.wikimedia.org/wiki/File:A_serving_of_tiramisu_dusted_with_cacao.jpg), CC BY 2.0

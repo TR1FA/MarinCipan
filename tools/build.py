@@ -26,7 +26,7 @@ for f in sorted((R / "tools").glob("recepti_*.txt")):
             elif z == "!": r["b"] = x
             elif z == "s": r["i"] = x
             else: err.append((r["id"], l))
-        if f.name == "recepti_4.txt": r["t"].append("novo")
+        if f.name == "recepti_5.txt": r["t"] += ["novo", "iz sveta"]
         if re.search("[\u0400-\u04ff]", blok): err.append((r["id"], "ćirilično slovo"))
         if r["id"] in sl: r["f"] = [sl[r["id"]][k] for k in ("a", "lic", "page")]
         if not (r.get("d") and r.get("b") and r["c"] and r["s"]): err.append((r["id"], "nepotpuno"))
