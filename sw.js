@@ -1,5 +1,5 @@
 // Povećaj CACHE pri svakom izdanju, da instalirane aplikacije povuku nove fajlove.
-const CACHE = 'maricipan-1.2', SLIKE = 'maricipan-slike-1';
+const CACHE = 'maricipan-1.3', SLIKE = 'maricipan-slike-1';
 const FILES = ['./', 'index.html', 'styles.css', 'fonts.css', 'recepti.js', 'app.js', 'manifest.webmanifest', 'fonts/yeseva-latin.woff2', 'fonts/yeseva-latin-ext.woff2', 'fonts/figtree-latin.woff2', 'fonts/figtree-latin-ext.woff2', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('maricipan-') && k !== CACHE && k !== SLIKE).map(k => caches.delete(k)))).then(() => self.clients.claim())));

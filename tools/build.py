@@ -26,11 +26,15 @@ for f in sorted((R / "tools").glob("recepti_*.txt")):
             elif z == "!": r["b"] = x
             elif z == "s": r["i"] = x
             else: err.append((r["id"], l))
+        if f.name == "recepti_4.txt": r["t"].append("novo")
+        if re.search("[\u0400-\u04ff]", blok): err.append((r["id"], "ćirilično slovo"))
         if r["id"] in sl: r["f"] = [sl[r["id"]][k] for k in ("a", "lic", "page")]
         if not (r.get("d") and r.get("b") and r["c"] and r["s"]): err.append((r["id"], "nepotpuno"))
         out.append(r)
 ids = [r["id"] for r in out]
 if len(set(ids)) != len(ids): err.append("dupli id")
 (R / "recepti.js").write_text("const RECEPTI=" + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n", "utf8")
+M = R / "README.md"; t = re.sub(r"\d+ recep\w+", f"{len(out)} recepata", M.read_text("utf8").split("## Fotografije")[0], count=1); n = {r["id"]: r["n"] for r in out}
+M.write_text(t + "## Fotografije\n\nSve su pod slobodnim licencama, isečene i smanjene.\n\n" + "\n".join(f"- {n[k]}: [{v['a'] or 'nepoznat autor'}]({v['page']}), {v['lic']}" for k, v in sorted(sl.items()) if k in n) + "\n", "utf8")
 print(len(out), "recepata,", sum("f" in r for r in out), "sa slikom", "greške:", err, "bez slike:", [r["id"] for r in out if "f" not in r])
 sys.exit(bool(err))

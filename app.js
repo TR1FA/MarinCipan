@@ -1,7 +1,7 @@
 'use strict';
-const VERZIJA = '1.2';
+const VERZIJA = '1.3';
 const KAT = { torte: 'Torte', kolaci: 'Kolači', sitni: 'Sitni kolači', pite: 'Pite i testa', krem: 'Kremovi i deserti' };
-const OZN = { 'bez pečenja': 'Bez pečenja', posno: 'Posno', brzo: 'Brzo', slava: 'Za slavu', 'rođendan': 'Za rođendan', 'dečji': 'Za decu', 'čokolada': 'Čokolada', 'voće': 'Voće', leto: 'Za leto', 'bez glutena': 'Bez glutena' };
+const OZN = { novo: 'Novo', 'bez pečenja': 'Bez pečenja', posno: 'Posno', brzo: 'Brzo', slava: 'Za slavu', 'rođendan': 'Za rođendan', 'dečji': 'Za decu', 'čokolada': 'Čokolada', 'voće': 'Voće', leto: 'Za leto', 'bez glutena': 'Bez glutena' };
 const BOJE = { bis: '#EBCB86', kak: '#5F3A25', ora: '#A5743F', cok: '#38190F', van: '#F9EAB9', bel: '#FFFFFF', mal: '#D2436A', vis: '#8A1737', kaj: '#F0A040', kar: '#C27A2C', pis: '#93B25A', kok: '#FBF8EE', kek: '#CFA468' };
 const TEZ = ['', 'Lako', 'Srednje', 'Zahtevno'];
 const JED = { kom: ['kom', 'kom', 'kom'], 'kašika': ['kašika', 'kašike', 'kašika'], 'kašičica': ['kašičica', 'kašičice', 'kašičica'], kesica: ['kesica', 'kesice', 'kesica'], prstohvat: ['prstohvat', 'prstohvata', 'prstohvata'], pakovanje: ['pakovanje', 'pakovanja', 'pakovanja'], list: ['list', 'lista', 'listova'], g: ['g', 'g', 'g'], ml: ['ml', 'ml', 'ml'] };
@@ -121,13 +121,13 @@ async function moje(id) { const l = await slikeZa(id), e = $('#moje'); if (e) e.
 
 /* ---------- nabavka ---------- */
 const ODELJENJA = [
-  ['Voće', /^(jagode|maline|višnje|borovnice|šumsko voće|kivi|banane|jabuke|limun$|sok od limuna|sok od pomorandže|sok od višanja|pomorandža|ananas|šargarepa|suvo grožđe)/],
-  ['Jaja i mlečno', /^(jaja|belanca|mleko$|maslac|kisela pavlaka|slatka pavlaka|krem sir|maskarpone|jogurt|kondenzovano|svinjska mast|posni margarin|biljno mleko)/],
-  ['Brašno, šećer i pečenje', /^(brašno|šećer|braon šećer|vanilin|prašak|soda|gustin|kakao|griz|prezle|suvi kvasac|želatin|puding|posni puding|smesa za|šlag|posni šlag|mleko u prahu|preliv|kokos)/],
+  ['Voće', /^(jagode|maline|višnje|trešnje|šljive|kruške|bundeva|krompir|kesten|kandiran|kolutovi ananasa|sok od ananasa|borovnice|šumsko voće|kivi|banane|jabuke|limun$|sok od limuna|sok od pomorandže|sok od višanja|pomorandža|ananas|šargarepa|suvo grožđe)/],
+  ['Jaja i mlečno', /^(jaja|belanca|mleko$|maslac|kisela pavlaka|slatka pavlaka|krem sir|mladi sir|rikota|mleveno salo|maskarpone|jogurt|kondenzovano|svinjska mast|posni margarin|biljno mleko)/],
+  ['Brašno, šećer i pečenje', /^(brašno|šećer|braon šećer|vanilin|prašak|soda|gustin|kakao|griz|prezle|pirinač|ovsene pahuljice|suvi kvasac|želatin|puding|posni puding|smesa za|šlag|posni šlag|mleko u prahu|preliv|kokos)/],
   ['Orasi i semenke', /^(orasi|lešnici|bademi|listići badema|pistaći|mleveni mak|pšenica)/],
-  ['Čokolada, keks i kore', /(čokolad|keks|piškote|oblande|rozen|testo$|tanke kore|kadaif|bombone|krem od lešnika)/],
+  ['Čokolada, keks i kore', /(čokolad|keks|piškote|oblande|rozen|testo$|tanke kore|kadaif|bombone|krem od lešnika|marcipan|mlečni karamel)/],
   ['Začini, ulje i ostalo', /./]];
-const ISTO = { 'mleveni orasi': 'orasi', 'seckani orasi': 'orasi', 'mleveni lešnici': 'lešnici', 'mleveni bademi': 'bademi' };
+const ISTO = { 'mleveni orasi': 'orasi', 'seckani orasi': 'orasi', 'mleveni lešnici': 'lešnici', 'mleveni bademi': 'bademi', 'seckani bademi': 'bademi' };
 function spisak() {
   const m = {};
   for (const { id, f } of S.lista) {
@@ -226,6 +226,37 @@ function novi(id) {
   };
 }
 
+/* ---------- uputstvo ---------- */
+let instal = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); instal = e; if (location.hash === '#/uputstvo') uputstvo(); });
+addEventListener('appinstalled', () => { instal = null; poruka('MarinCipan je instaliran.'); if (location.hash === '#/uputstvo') uputstvo(); });
+const instalirana = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+const ZNAK = { deli: '<path d="M12 15V4m0 0L8 8m4-4 4 4M7 11H5v9h14v-9h-2"/>', plus: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.500v7M8.500 12h7"/>', meni: '<g fill="#17382E" stroke="none"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></g>', kuca: '<rect x="6" y="3" width="12" height="18" rx="3"/><path d="M10.500 18h3"/>', veb: '<circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c5 5 5 12 0 17-5-5-5-12 0-17z"/>' };
+const koraci = l => `<ol class="ink">${l.map(([z, t]) => `<li><svg viewBox="0 0 24 24" aria-hidden="true">${ZNAK[z]}</svg><span>${t}</span></li>`).join('')}</ol>`;
+function uputstvo() {
+  const ip = `<section class="odel"><h2>iPhone i iPad</h2>${koraci([['veb', 'Otvorite ovu stranicu u pregledaču <b>Safari</b>. Ako ste link dobili Viberom, prvo izaberite otvaranje u Safariju.'], ['deli', 'Dodirnite <b>Podeli</b>, kvadrat sa strelicom. Ako ga nema, nalazi se iza dugmeta sa tri tačke.'], ['plus', 'Spustite listu i izaberite <b>Dodaj na početni ekran</b>.'], ['kuca', 'Dodirnite <b>Dodaj</b>. Ubuduće otvarajte MarinCipan preko ikonice.']])}</section>`,
+    an = `<section class="odel"><h2>Android</h2>${koraci([['veb', 'Otvorite ovu stranicu u pregledaču <b>Chrome</b>.'], ['meni', 'Dodirnite <b>meni</b> sa tri tačke, gore desno.'], ['plus', 'Izaberite <b>Instaliraj aplikaciju</b> ili <b>Dodaj na početni ekran</b>.'], ['kuca', 'Potvrdite. Ikonica se pojavi među aplikacijama.']])}</section>`;
+  const p = [['Pronađite kolač', 'Na strani Recepti birajte vrstu, oznaku ili pišite u pretragu. Radi i po namirnici: upišite „višnje“ i videćete sve recepte sa višnjama.'],
+    ['Prilagodite količinu', 'U receptu dugmad plus i minus menjaju broj parčadi. Kod okruglih torti možete da izaberete i prečnik svog kalupa. Namirnice se same preračunaju.'],
+    ['Napravite listu za nabavku', 'Dodirnite „Dodaj u nabavku“ na svakom receptu koji pravite. Iste namirnice se sabiraju. U prodavnici štiklirajte kupljeno, a listu možete i da pošaljete Viberom.'],
+    ['Pravite korak po korak', '„Počni da praviš“ prikazuje po jedan korak krupnim slovima. Ekran se ne gasi, a dugme „Meri“ odbrojava vreme pečenja. Zvono se čuje samo dok je aplikacija otvorena.'],
+    ['Vodite svoju svesku', 'Srce čuva omiljene. U Mojoj svesci možete da upišete svoj recept, a uz svaki recept da dodate belešku i fotografiju.'],
+    ['Sačuvajte kopiju', 'Sve što upišete ostaje samo na ovom telefonu. Kopiju pravite u Mojoj svesci, naročito pre promene telefona ili brisanja aplikacije.'],
+    ['Crtež umesto fotografije', 'Neki recepti nemaju fotografiju, pa crtež prikazuje slojeve. Kada dodate svoju sliku, ona zauzme njegovo mesto.']];
+  $('#app').innerHTML = `<div class="str"><h1>Uputstvo</h1><p>Instalacija i kako se koristi MarinCipan</p>
+${instalirana() ? '<div class="savet"><h2>Aplikacija je instalirana</h2><p>Uputstvo ispod možete da pošaljete nekome ko je još nema.</p></div>' : instal ? '<div class="akc"><button class="dug w" data-instaliraj>Instaliraj na ovaj telefon</button></div>' : ''}
+<div class="akc"><button class="dug s w" data-link>Pošalji link za aplikaciju</button></div>
+${IOS ? ip + an : an + ip}
+<section class="odel"><h2>Rad bez interneta</h2><p>Recepti rade i bez interneta. Fotografije se čuvaju tek kad ih prvi put otvorite, a ovde možete sve da preuzmete odjednom. Najbolje je preko bežične mreže.</p><div class="akc"><button class="dug s w" data-sveslike>Preuzmi sve fotografije</button></div></section>
+<section class="odel"><h2>Kako se koristi</h2>${p.map(([n, t]) => `<details class="pit"><summary>${n}</summary><p>${t}</p></details>`).join('')}</section>
+<section class="odel"><h2>Nove verzije</h2><p>Aplikacija se sama osveži kad je otvorite sa internetom. Ako i dalje vidite staru, potpuno je zatvorite i otvorite ponovo.</p><p class="nap">Ovo je verzija ${VERZIJA}, sa ${RECEPTI.length} recepata.</p></section></div>`;
+}
+async function sveSlike(b) {
+  const l = RECEPTI.filter(r => r.f).flatMap(r => [`img/${r.id}.webp`, `img/m/${r.id}.webp`]); let n = 0, los = 0; b.disabled = true;
+  const radi = async () => { while (l.length) { try { const o = await fetch(l.pop()); if (!o.ok) throw 0; await o.blob(); } catch { los++; } n++; b.textContent = `Preuzeto ${n} od ${uk}`; } }, uk = l.length;
+  await Promise.all([radi(), radi(), radi(), radi()]); b.disabled = false; b.textContent = los ? 'Nije sve preuzeto, pokušaj ponovo' : 'Sve fotografije su preuzete';
+}
+
 /* ---------- kuvanje korak po korak ---------- */
 let kuv = null, budan = null;
 async function drziBudno() { try { budan = await navigator.wakeLock?.request('screen'); } catch { } }
@@ -272,6 +303,9 @@ document.addEventListener('click', async e => {
   else if (d.izmeni) location.hash = '#/izmeni/' + d.izmeni;
   else if (d.obrisi) { if (confirm('Obrisati ovaj recept?')) { S.moji = S.moji.filter(r => r.id !== d.obrisi); S.srce = S.srce.filter(x => x !== d.obrisi); S.lista = S.lista.filter(x => x.id !== d.obrisi); for (const s of await slikeZa(d.obrisi)) await uBazi('readwrite', q => q.delete(s.id)); cuvaj(); location.hash = '#/sveska'; } }
   else if ('izvoz' in d) izvoz();
+  else if ('instaliraj' in d) { if (instal) { instal.prompt(); await instal.userChoice.catch(() => { }); instal = null; uputstvo(); } }
+  else if ('link' in d) podeli('MarinCipan, torte i kolači: https://tr1fa.github.io/MarinCipan/', 'MarinCipan');
+  else if ('sveslike' in d) sveSlike(b);
   else if (d.kuvaj) kuvaj(d.kuvaj);
   else if ('kz' in d) history.back();
   else if ('ks' in d) { kuv.s = !kuv.s; korak(); }
@@ -287,8 +321,8 @@ let istorija = 0, pret = null;
 async function strana() {
   const h = location.hash.replace(/^#\/?/, ''), [a, b] = h.split('/');
   if (pret === '') skrol = pret_y; istorija++; pret = h;
-  $$('#tabs a').forEach(x => x.dataset.t === (a === 'nabavka' ? a : ['sveska', 'novi', 'izmeni'].includes(a) ? 'sveska' : 'recepti') ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'));
-  if (a === 'r') await recept(b); else if (a === 'nabavka') nabavka(); else if (a === 'sveska') sveska(); else if (a === 'novi') novi(); else if (a === 'izmeni') novi(b); else pocetna();
+  $$('#tabs a').forEach(x => x.dataset.t === (['nabavka', 'uputstvo'].includes(a) ? a : ['sveska', 'novi', 'izmeni'].includes(a) ? 'sveska' : 'recepti') ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'));
+  if (a === 'r') await recept(b); else if (a === 'nabavka') nabavka(); else if (a === 'sveska') sveska(); else if (a === 'uputstvo') uputstvo(); else if (a === 'novi') novi(); else if (a === 'izmeni') novi(b); else pocetna();
   scrollTo(0, a ? 0 : skrol);
   document.title = a === 'r' && nadji(b) ? nadji(b).n + ' | MarinCipan' : 'MarinCipan';
 }

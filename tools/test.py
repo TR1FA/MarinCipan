@@ -16,8 +16,8 @@ with sync_playwright() as p:
     sl = lambda n: g.screenshot(path=O / f"{n}.png")
     g.goto(U); g.wait_for_selector(".kart"); g.wait_for_timeout(700); sl("1_pocetna"); n = g.locator(".kart").count(); ok(f"{n} recepata", n >= 80)
     g.mouse.wheel(0, 900); g.wait_for_timeout(700); sl("2_mreza")
-    g.fill("#q", "visnje"); ok("pretraga bez kvačica", 3 <= g.locator(".kart").count() < 20); g.fill("#q", "zzz"); ok("prazna pretraga", g.locator(".prazno").count() == 1); g.click("[data-ocisti]")
-    g.click("[data-o=posno]"); m = g.locator(".kart").count(); ok(f"posno {m}", 5 <= m < 15); g.click("[data-o=posno]")
+    g.fill("#q", "visnje"); ok("pretraga bez kvačica", 3 <= g.locator(".kart").count() < 30); g.fill("#q", "zzz"); ok("prazna pretraga", g.locator(".prazno").count() == 1); g.click("[data-ocisti]")
+    g.click("[data-o=posno]"); m = g.locator(".kart").count(); ok(f"posno {m}", 5 <= m < 20); g.click("[data-o=posno]")
     # svaki recept se otvara, širina staje, slika postoji
     los = g.evaluate("""async()=>{const l=[];for(const r of RECEPTI){await recept(r.id);if(document.documentElement.scrollWidth>innerWidth)l.push(r.id+' širina');const i=document.querySelector('.slika>img');if(i){try{await i.decode()}catch{l.push(r.id+' slika')}}if(document.querySelector('#app').innerText.match(/undefined|NaN/))l.push(r.id+' NaN')}return l}"""); ok("svi recepti", not los, los)
     zb = g.evaluate("RECEPTI.filter(r=>/\\b(mlijek|vrij|tijest|bijel|žlic|kruh|vrhnj|tijel|svjež|dvije)/i.test(JSON.stringify(r))).map(r=>r.id)"); ok("ekavica", not zb, zb)
@@ -33,6 +33,9 @@ with sync_playwright() as p:
     g.goto(U + "#/novi"); g.wait_for_selector("#nov"); g.fill("[name=n]", "Bakina <b>pita</b>"); g.fill("[name=s]", "1,5 kg jabuke\n2 kašike cimet\n½ limuna\n3 jaja"); g.fill("[name=c]", "Umesite.\nPecite 40 minuta."); g.set_input_files("[name=f]", str(R / "icons/icon-512.png")); g.click("#nov button"); g.wait_for_selector(".list"); g.wait_for_timeout(500); t = g.inner_text(".list"); ok("svoj recept", "1½ kg" in t and "2 kašike" in t and "3 kom" in t and "Bakina <b>" in t, t[:400]); ok("svoja slika", g.locator("#moje img").count() == 1)
     kop = g.evaluate("""async()=>{const sl=await uBazi('readonly',s=>s.getAll());const j=JSON.stringify({maricipan:1,S,sl});S.moji=[];S.srce=[];await uBazi('readwrite',s=>s.clear());await uvoz(new File([j],'k.json'));return [S.moji.length,S.srce.length,(await uBazi('readonly',s=>s.getAll())).length]}"""); ok("rezervna kopija", kop == [1, 1, 1], kop)
     g.goto(U + "#/sveska"); g.wait_for_selector(".mreza"); g.wait_for_timeout(300); sl("7_sveska"); g.goto(U + "#/r/plazma"); g.wait_for_selector("h1:has-text('Plazma')"); g.wait_for_timeout(300); sl("8_bez_slike")
+    g.goto(U + "#/uputstvo"); g.wait_for_selector(".ink"); g.wait_for_timeout(300); sl("9_uputstvo"); t = g.inner_text("#app"); ok("uputstvo", "iPhone" in t and "Android" in t); ok("tab označen", g.locator("[data-t=uputstvo][aria-current]").count() == 1)
+    g.locator(".pit summary").first.click(); ok("objašnjenje se otvara", g.locator(".pit p").first.is_visible()); g.evaluate("scrollTo(0,900)"); g.wait_for_timeout(200); sl("10_uputstvo2")
+    g.click("[data-sveslike]"); g.wait_for_function("document.querySelector('[data-sveslike]').textContent.startsWith('Sve')", timeout=60000); ok("sve slike preuzete", True)
     g.set_viewport_size({"width": 320, "height": 640}); g.goto(U + "#/"); g.wait_for_selector(".kart"); ok("uzak telefon 320", g.evaluate("document.documentElement.scrollWidth") <= 320)
     g.evaluate("navigator.serviceWorker.ready.then(()=>1)"); g.wait_for_timeout(800); c.set_offline(True); E2 = len(E); g.reload(); g.wait_for_selector(".kart"); ok("radi bez interneta", g.locator(".kart").count() >= 80); del E[E2:]
     ok("bez grešaka", not E, E[:4]); b.close()
